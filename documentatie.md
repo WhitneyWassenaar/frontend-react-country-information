@@ -71,4 +71,29 @@
    export default Button;
    ```
    2. **Ik schrijf de asynchrone functie in `App.jsx`**
-      - 
+   
+   ```javascript
+   
+   async function fetchCountryData() {
+       try {
+           const result = await axios.get('https://restcountries.com/v3.1/all?fields=flags,name,population');
+           console.log(result);
+       } catch (e) {
+           console.error(e);
+       }
+   }
+   ```
+      - `const result = await axios.get('https://restcountries.com/v3.1/all?fields=flags,name,population');` is de HTTP request.
+      - Nadat ik de asynchrone functie heb gekoppeld aan de knop ( via `onClick={fetchCountryData}`), inspecteer ik de pagina en bekijk wat er in de console staat.
+      - Het valt mij op dat de data die ik heb opgehaald meer is dan ik had opgevraagd in de HTTP request.
+        - Behalve wat de data van de API teruggeeft, zie ik ook:
+          - config
+          - headers
+          - request
+          - status
+          - statusText
+          - [[Prototype]]:Object
+          Dat is **Metadata**, dat is data die informatie bevat hoe die data is binnengekomen
+      - Ik zal dus specifieker moeten zijn met wat ik precies wil opvragen van de API.
+      - Als ik al deze data heb opgeslagen in `result`, dan zal ik dus in `result` , `data` moeten aanroepen. Om te testen of dit werkt kan ik in de console.log, dus specifiek aangeven dat ik in `result`, alleen `data` wil zien. Dus de console.log wordt: `console.log(result.data)`
+      - Nu zie ik in de console een array van objecten genaamd `data`. En elk object bevat de keys: flags, name en population.
