@@ -103,3 +103,5 @@
 4. Loggen van de naam van het allereerste land in `data`
    - Op basis van hoe de data is opgebouwd kan je de naam van het allereerste land in `data` opvragen door het volgende pad in de console in te voeren: `console.log(result.data[0].name.common);`
    - Het resultaat is dan : `Anguilla`
+
+5. Aanmaken van een stukje state om de informatie over alle landen in op te slaan.
