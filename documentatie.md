@@ -46,3 +46,29 @@
    6. Field voor populatie: `population`
       - Geeft aantal inwoners in een land terug.
    Dus voor nu, als ik de naam, vlag en populatie van alle landen wil ophalen, gebruik ik deze endpoint: `https://restcountries.com/v3.1/all?fields=flags,name,population`
+3. Knop aanmaken die een asynchrone functie aanroept wanneer je erop klikt.
+   1. **Ik maak eerst de knop**
+      - Ik heb een directory aangemaakt met de naam: `components` in `src` directory
+      - In `components`  heb ik een directory aangemaakt met de naam `Button`
+      - In de `Button` directory heb ik `Button.jsx` en `Button.css` toegevoegd
+      - Styling van de knop heb ik in `Button.css` geschreven, en de knop zelf in `Button.jsx`.
+      - Daarna injecteer ik de `Button` component in `App.jsx`
+      - Code voor `Button.jsx` : 
+   ``` javascript
+   import "./Button.css";
+   
+   function Button({type,onClick,text}) {
+   return (
+   <button
+   type={type}
+   onClick={onClick}
+   >
+   {text}
+   </button>
+   )
+   }
+   
+   export default Button;
+   ```
+   2. **Ik schrijf de asynchrone functie in `App.jsx`**
+      - 
