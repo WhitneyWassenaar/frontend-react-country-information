@@ -21,7 +21,7 @@ function App() {
             <Button
             type={'button'}
             onClick={fetchCountryData}
-            text={'Informatie op'}/>
+            text={'Informatie ophalen'}/>
 
             <p>{countries.length}</p>
         </>
