@@ -105,3 +105,5 @@
    - Het resultaat is dan : `Anguilla`
 
 5. Aanmaken van een stukje state om de informatie over alle landen in op te slaan.
+   - De initiële waarde van useState countries is `[]` omdat je een array (data) terug verwacht.
+   - Om het resultaat op de pagina te kunnen zien, is er gekozen om `{countries.length}` aan te roepen, omdat je geen array op een pagina kan weergeven, dus voor nu doe ik de lengte van de array. Dat is dus 250, dat zal dus 250 (objecten) landen zijn.
