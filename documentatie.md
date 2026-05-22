@@ -107,3 +107,76 @@
 5. Aanmaken van een stukje state om de informatie over alle landen in op te slaan.
    - De initiële waarde van useState countries is `[]` omdat je een array (data) terug verwacht.
    - Om het resultaat op de pagina te kunnen zien, is er gekozen om `{countries.length}` aan te roepen, omdat je geen array op een pagina kan weergeven, dus voor nu doe ik de lengte van de array. Dat is dus 250, dat zal dus 250 (objecten) landen zijn.
+
+
+6. Dezelfde state gebruiken om de naam van het allereerste land weer te geven in een `<li>` -tag op de pagina
+   - Ik probeerde eerst : 
+   ```javascript
+   <li>{countries[0].name.common}</li>
+   ```
+   **Met de gedachte dat:**
+   - `setCountries` er voor zorgt dat `countries` al `result.data` teruggeeft, dus een array.
+   - Dat daarom `countries[0]` het eerste land in de array aanspreekt, en van daaruit `.name.common` de naam van het land terugkrijgt.
+   - DUS, dit klopt
+   - MAAR, op de eerste render is `countries` nog een lege array namelijk de initiële waarde die ik bij de useState heb aangegeven. En dat is `[]`. Dus krijg ik een foutmelding `Uncaught TypeError: Cannot read properties of undefined (reading 'name')
+     at App ` omdat de array nog leeg is.
+   
+
+   **Dus ik moet mij afvragen, bestaat het eerste element al wel?**
+
+   - Dus als er data is, voer dan de code uit.
+   - Dus dacht ik meteen aan het gebruik van ternary operator
+   ```javascript
+     <li>
+     {countries 
+     ? countries[0].name.common 
+     : "bestaat niet"}
+     </li>
+   ```
+   - En nog steeds klopt de code niet, want `countries` is een array, (een lege array). En een lege array in JavaScript is truthy. DUS:
+     - `countries` is een lege array en is truthy, daarna wordt er een poging gedaan om `countries[0].name.common` uit te voeren, en dat mislukt. Want je kan geen objecten aanspreken in een lege array toch?
+
+   **Dus hoe zorg ik er voor dat de naam van de allereerste land wel op de pagina komt te staan?**
+   - Het moet dus een conditie zijn die er voor zorgt dat code `countries[0].name.common ` uitgevoerd wordt als de array voorzien is van data.
+   - Het moet een VEILIGE check zijn dus:
+     - `countries` niet veilig want het is in de eerste render nog een lege array.
+     - `countries[0]` niet per se onveilig maar wel heel erg beperkt tot de eerste object in de array. Je zegt eigenlijk, als de eerste object in de array bestaat, geef dan de eerste object in de array weer. Dat is ook best herhalend, wat niet echt nodig is.
+     ```javascript
+     <li>
+     {countries[0] 
+     ? countries[0].name.common 
+     : "bestaat niet"}
+     </li>
+     ```
+     - `countries` checkt de lengte van de array, dit betekent dat alle objecten in de array geladen zijn, je checkt dus of er minstens 1 item in de array is, want als dat zo is, dan bestaat `countries[0]` sowieso en is `name.common` veilig.
+      ```javascript
+     <li>
+     {countries.length
+     ? countries[0].name.common
+     : "Hier moet de naam van het land komen"}
+     </li>
+     ```
+7. Ik kwam er achter dat ik het renderproces in React eigenlijk niet goed begreep. Want waarom ziet react wel 250 objecten in de array als ik `countries.length` gebruik maar niet gewoon `countries`?
+
+   - Dat komt omdat bij de eerste render, `countries = []` een lege array is, dit geld voor de hele App.jsx component. `countries` is niet pas `[]` als de knop wordt gedrukt, dit is al vanaf het eerste moment van het renderproces.
+   - Pas als de knop wordt ingedrukt start de 2de render, en dan wordt de async functie `fetchCountryData` aangeroepen en wordt data opgehaald, dan heeft de array wel data (250 objecten om precies te zijn).
+   - Als ik deze code zou gebruiken:
+   ```javascript
+   <li>
+     {countries
+     ? countries[0].name.common
+     : "bestaat niet"}
+     </li>
+   ```
+   
+Bestaat `countries ` als een lege array, en dat is `[]` dus truthy en dus zal het proberen om `countries[0].name.common` uit te voeren op een lege array, en dat kan niet.
+
+   - Gebruik je deze code:
+   - ```javascript
+     <li>
+     {countries.length
+     ? countries[0].name.common
+     : "Hier moet de naam van het land komen"}
+     </li>
+     ```
+     Dan wordt er gekeken naar `countries.length` en de lengte van een lege array is 0, dus dat is falsy, ` : "Hier moet de naam van het land komen"` wordt dan eerst getoond . Als je dan op de knop drukt, wordt de data opgehaald en wordt `countries[0].name.common` getoond.
