@@ -194,3 +194,32 @@ Bestaat `countries ` als een lege array, en dat is `[]` dus truthy en dus zal he
      : "Hier moet de naam van het land komen"}
      </li>
      ```
+     
+9. Schrijf een helperfunctie die één regio-naam verwacht en op basis van deze regio de correcte kleur-naam als string teruggeeft.
+   - Ik heb een helperfunctie geschreven:
+   
+```javascript
+import "./regionColor.css";
+function regionColor(regionName)
+
+{
+    if ( regionName === "Americas"){
+    return "americas";
+    } else if (regionName === "Africa") {
+    return "africa";
+    } else if (regionName === "Asia"){
+    return "asia";
+    } else if (regionName === "Europe") {
+    return "europe";
+    } else if (regionName === "Oceania"){
+    return "oceania";
+    } else {
+    return ""
+    }
+}
+
+export default regionColor;
+```
+
+- Wat ik even lastig vond was welke element ik moest gebruiken die de className zou gaan krijgen voor de naam van het land.
+- Ik had in iedergeval de naam van het land gewrapt met een `<span>` element en die een className gegeven. Ik had toen wel de fout gemaakt om bijvoorbeeld alles na de `?` in backticks te zetten, daarna probeerde ik `${}` te gebruiken voor de landnaam en populatie maar werkte ook niet omdat in `jsx` gebruik je geen `$` meer, dan gebruik je gewoon `{}`.  Toen probeerde ik dus alle elementen aan elkaar te plakken met concatination, maar dat werkte ook niet, want alles na de `?` of `:` moet als 1 geheel teruggegven kunnen worden. Dus net zoals bij een functie met meerdere elementen kan je ook in dit geval gebruikmaken van fragments `<>`

@@ -2,6 +2,7 @@ import './App.css';
 import axios from "axios";
 import Button from "./components/Button/Button.jsx";
 import {useState} from "react";
+import regionColor from "./helpers/regionColor.jsx";
 
 function App() {
     // console.log("render app") // check render
@@ -9,16 +10,19 @@ function App() {
     // console.log("countries", countries) // check render
     // const [amount,setAmount] = useState(0)
 
+
     async function fetchCountryData() {
         try {
-            const result = await axios.get('https://restcountries.com/v3.1/all?fields=flags,name,population');
+            const result = await axios.get('https://restcountries.com/v3.1/all?fields=flags,name,population,region');
             console.log(result.data[0].name.common);
             setCountries(result.data); // Opdracht 1, stap 6 : Hier vervang je de oude state "countries" met nieuwe data
             // setAmount(result.data[0].population)
+            console.log(result.data)
         } catch (e) {
             console.error(e);
         }
     }
+
 
     return (
         <>
@@ -29,15 +33,18 @@ function App() {
 
             <li>
                 {countries.length > 0
-                    ? `${countries[0].name.common} has a population of ${countries[0].population}  people.`
+                    ? <>
+                        <span className={regionColor(countries[0].region)}>
+                            {countries[0].name.common}
+                        </span>
+                        has a population of {countries[0].population} people.
+                      </>
                     : "Hier moet de naam van het land komen"}
             </li>
         </>
     )
 
 }
-
-
 
 
 export default App
