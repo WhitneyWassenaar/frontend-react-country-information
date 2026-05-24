@@ -1,10 +1,49 @@
 import './App.css';
+import axios from "axios";
+import Button from "./components/Button/Button.jsx";
+import {useState} from "react";
+import CountryList from "./components/CountryList/CountryList.jsx";
+import worldmap from "./assets/world_map.png";
 
 function App() {
+    const [countries, setCountries] = useState([]);
+    const [showButton, setShowButton] = useState(true);
+
+    async function fetchCountryData() {
+        try {
+            const result = await axios.get('https://restcountries.com/v3.1/all?fields=flags,name,population,region,flags,cca3');
+            result.data.sort((a, b) => a.population - b.population)
+
+            setCountries(result.data);
+            setShowButton(false); // Laat button verdwijnen nadat de data is opgehaald na het klikken
+
+        } catch (e) {
+            console.error(e);
+        }
+    }
 
     return (
         <>
-            Maak je applicatie hier!
+            <main className="container">
+                <div className="map-button-wrapper">
+                    <div className="world-map">
+                        <h1>Country information</h1>
+                        <img src={worldmap} alt="Image of continents with their own color"/>
+                    </div>
+
+                    {showButton && ( // conditioneel renderen
+                        <Button
+                            type={'button'}
+                            onClick={fetchCountryData}
+                            text={'Informatie ophalen'}/>
+                    )}
+                </div>
+                <div className="country-list-wrapper">
+                    <CountryList
+                        countries={countries}/>
+                </div>
+
+            </main>
         </>
     )
 }

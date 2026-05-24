@@ -1,0 +1,29 @@
+.country-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.africa {
+    color: blue;
+
+}
+
+.americas {
+    color: green;
+}
+
+.asia {
+    color: red;
+}
+
+.europe {
+    color: yellow;
+}
+
+.oceania {
+    color: purple;
+}
+
+.antarctic {
+    color: lightseagreen;
+}
