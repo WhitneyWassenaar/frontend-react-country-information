@@ -2,7 +2,7 @@ import './App.css';
 import axios from "axios";
 import Button from "./components/Button/Button.jsx";
 import {useState} from "react";
-import regionColor from "./helpers/regionColor.jsx";
+import CountryList from "./components/CountryList/CountryList.jsx";
 
 function App() {
     // console.log("render app") // check render
@@ -25,53 +25,17 @@ function App() {
         }
     }
 
-
     return (
         <>
-
             <Button
                 type={'button'}
                 onClick={fetchCountryData}
                 text={'Informatie ophalen'}/>
 
-            {countries.length > 0 ? (
-                    <ul>
-                        {countries.map(country => {
-                            return (
-
-                                <li key={country.cca3}>
-                                    <div>
-                                        <span><img src={country.flags.png} alt={country.flags.alt}/> </span>
-                                        <span className={regionColor(country.region)}>
-                                {country.name.common}
-                            </span>
-                                    </div>
-                                    has a population of {country.population} people.
-
-                                </li>
-                            )
-                        })
-                        }
-                    </ul>)
-                : ("Hier moet de naam van het land komen")}
-
-
-            {/*<li>*/}
-            {/*    {countries.length > 0*/}
-            {/*        ? <>*/}
-            {/*            <div>*/}
-            {/*                <span><img src={countries[0].flags.png} alt={countries[0].flags.alt}/> </span>*/}
-            {/*                <span className={regionColor(countries[0].region)}>*/}
-            {/*                    {countries[0].name.common}*/}
-            {/*                </span>*/}
-            {/*            </div>*/}
-            {/*            has a population of {countries[0].population} people.*/}
-            {/*        </>*/}
-            {/*        : "Hier moet de naam van het land komen"}*/}
-            {/*</li>*/}
+            <CountryList
+            countries={countries}/>
         </>
     )
 }
-
 
 export default App

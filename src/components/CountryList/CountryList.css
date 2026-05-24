@@ -1,0 +1,21 @@
+.country-card {
+    border: 1px solid red;
+    display: flex;
+    flex-direction: column;
+}
+.flag-name-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 10px;
+}
+.country-flag {
+    width: 100px;
+}
+.country-flag img{
+    width: 100%;
+}
+li {
+    list-style-type: none;
+}
