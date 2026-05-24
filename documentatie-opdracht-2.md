@@ -24,4 +24,4 @@
    )}
    ```
 8. Zorg ervoor dat er een afbeelding van een vlag naast de naam van het land komt te staan;
-   - 
+   - Probleem waar ik tegen aanliep was dat ik dacht dat ik gewoon de afbeelding als `<img/>` kon opschrijven alleen bij de eerste render bestaan de objecten `flags` en `alt` nog niet in het object `netherlands`. Dus toen crashte the app. Door optional chaining te gebruiken werkte het wel.

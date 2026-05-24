@@ -62,6 +62,7 @@ function App() {
                 onClick={searchCountryInfo}
                 text={'Zoek land'}
                 />
+          <img src={netherlands?.flags?.png} alt={netherlands?.flags?.alt || "Flag"}/>
                 {netherlands?.name?.common && (
                     <p>{netherlands.name.common} is situated in {netherlands.subregion} and the capital is {netherlands.capital[0]}</p>
                 )}
