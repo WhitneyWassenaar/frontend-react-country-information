@@ -8,3 +8,20 @@
 4. Probeer eens om de naam en hoofdstad van het land te loggen in de console. Welk pad moet je hiervoor volgen?
    - ` console.log(result.data[0].capital[0])`
 5. Als dat gelukt is, kun je een stukje state aanmaken om alle informatie over dit land in op te slaan;
+   - Ik heb initiële waarde van netherlands gelijk als object ingevoerd omdat je hier toch informatie van maar 1 land ophaalt.
+6. Zorg ervoor dat de naam van het land weergegeven wordt in op de pagina
+   - Ik moet mij nog verdiepen in optional chaining
+   ```javascript
+   {netherlands?.name?.common && (
+   <p>{netherlands.name.common}</p>
+   )}
+   ```
+
+7. Zorg er nu voor dat de zin [country-naam] is situated in [subarea-name] and the capital is [capital] daaronder wordt weergegeven;
+    ```javascript
+   {netherlands?.name?.common && (
+   <p>{netherlands.name.common} is situated in {netherlands.subregion} and the capital is {netherlands.capital[0]}</p>
+   )}
+   ```
+8. Zorg ervoor dat er een afbeelding van een vlag naast de naam van het land komt te staan;
+   - 

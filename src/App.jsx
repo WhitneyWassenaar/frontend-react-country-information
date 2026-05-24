@@ -63,7 +63,7 @@ function App() {
                 text={'Zoek land'}
                 />
                 {netherlands?.name?.common && (
-                    <p>{netherlands.name.common}</p>
+                    <p>{netherlands.name.common} is situated in {netherlands.subregion} and the capital is {netherlands.capital[0]}</p>
                 )}
 
 
