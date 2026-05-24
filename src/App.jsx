@@ -29,9 +29,7 @@ function App() {
         } catch (e) {
             console.error(e);
         }
-
     }
-    searchCountryInfo();
 
     return (
         <>
@@ -54,6 +52,12 @@ function App() {
                     <CountryList
                         countries={countries}/>
                 </div>
+
+                <Button
+                type={'button'}
+                onClick={searchCountryInfo}
+                text={'Zoek land'}
+                />
 
             </main>
         </>
