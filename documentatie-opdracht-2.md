@@ -1,0 +1,2 @@
+1. Neem de documentatie van de REST Countries API goed door. Welk endpoint heb je nodig om informatie over één specifiek land op te halen, zoals nederland?
+   - Ik dacht eerst `name` maar toen ik dat probeerde, kreeg ik 2 landen. Specifieker kan ik op landcode zoeken.

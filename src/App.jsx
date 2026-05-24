@@ -22,8 +22,20 @@ function App() {
         }
     }
 
+    async function searchCountryInfo() {
+        try {
+            const result = await axios.get("https://restcountries.com/v3.1/alpha/NL");
+            console.log(result.data);
+        } catch (e) {
+            console.error(e);
+        }
+
+    }
+    searchCountryInfo();
+
     return (
         <>
+
             <main className="container">
                 <div className="map-button-wrapper">
                     <div className="world-map">
