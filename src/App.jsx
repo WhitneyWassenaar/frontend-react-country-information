@@ -8,6 +8,7 @@ import worldmap from "./assets/world_map.png";
 function App() {
     const [countries, setCountries] = useState([]);
     const [showButton, setShowButton] = useState(true);
+    const [netherlands,setNetherlands] = useState({});
 
     async function fetchCountryData() {
         try {
@@ -26,6 +27,9 @@ function App() {
         try {
             const result = await axios.get("https://restcountries.com/v3.1/alpha/NL");
             console.log(result.data);
+            console.log(result.data[0].capital[0])
+            setNetherlands(result.data[0])
+
         } catch (e) {
             console.error(e);
         }
@@ -58,6 +62,10 @@ function App() {
                 onClick={searchCountryInfo}
                 text={'Zoek land'}
                 />
+                {netherlands?.name?.common && (
+                    <p>{netherlands.name.common}</p>
+                )}
+
 
             </main>
         </>

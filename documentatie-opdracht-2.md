@@ -5,3 +5,6 @@
 3. Schrijf een asynchrone functie die, met behulp van Axios, een GET-request maakt naar het juiste endpoint voor nederland. Log de response in de console en bestudeer de data goed: hoe is het opgebouwd?
     - Dit had ik dus blijkbaar al gedaan toen ik de knop had gemaakt.
     - Je krijgt een array terug. Met meerdere objecten.
+4. Probeer eens om de naam en hoofdstad van het land te loggen in de console. Welk pad moet je hiervoor volgen?
+   - ` console.log(result.data[0].capital[0])`
+5. Als dat gelukt is, kun je een stukje state aanmaken om alle informatie over dit land in op te slaan;
