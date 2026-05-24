@@ -5,7 +5,7 @@ function CountryList({countries}) {
     return (
         <>
             {countries.length > 0 ? (
-                    <ul>
+                    <ul className="grid">
                         {countries.map(country => {
                             return (
 
@@ -13,11 +13,11 @@ function CountryList({countries}) {
                                     <div className="country-card">
                                         <div className="flag-name-wrapper">
                                         <span className="country-flag"><img src={country.flags.png} alt={country.flags.alt}/></span>
-                                        <span className={regionColor(country.region)}>
+                                        <span className={`${regionColor(country.region)} country-name`}>
                                 {country.name.common}
                             </span></div>
 
-                                    has a population of {country.population} people. </div>
+                                    Has a population of {country.population} people. </div>
 
                                 </li>
                             )

@@ -1,7 +1,13 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:20px;
+}
 .country-card {
-    border: 1px solid red;
+    /*border: 1px solid red;*/
     display: flex;
     flex-direction: column;
+    gap:10px;
 }
 .flag-name-wrapper {
     display: flex;
@@ -11,11 +17,14 @@
     gap: 10px;
 }
 .country-flag {
-    width: 100px;
+    width: 80px;
+    height:45px;
 }
 .country-flag img{
     width: 100%;
+    height:100%;
 }
 li {
     list-style-type: none;
 }
+
