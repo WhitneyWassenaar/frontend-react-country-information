@@ -24,7 +24,7 @@ function CountryList({countries}) {
                         })
                         }
                     </ul>)
-                : ("Hier moet de naam van het land komen")}
+                : ("")}
         </>
     )
 }

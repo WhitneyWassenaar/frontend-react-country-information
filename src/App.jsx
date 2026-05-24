@@ -12,7 +12,7 @@ function App() {
     async function fetchCountryData() {
         try {
             const result = await axios.get('https://restcountries.com/v3.1/all?fields=flags,name,population,region,flags,cca3');
-            result.data.sort((a,b) => a.population - b.population)
+            result.data.sort((a, b) => a.population - b.population)
 
             setCountries(result.data);
             setShowButton(false); // Laat button verdwijnen nadat de data is opgehaald na het klikken
@@ -25,19 +25,24 @@ function App() {
     return (
         <>
             <main className="container">
-                <div className="world-map">
-                    <img src={worldmap} alt="Image of continents with their own color"/>
+                <div className="map-button-wrapper">
+                    <div className="world-map">
+                        <h1>Country information</h1>
+                        <img src={worldmap} alt="Image of continents with their own color"/>
+                    </div>
+
+                    {showButton && ( // conditioneel renderen
+                        <Button
+                            type={'button'}
+                            onClick={fetchCountryData}
+                            text={'Informatie ophalen'}/>
+                    )}
+                </div>
+                <div className="country-list-wrapper">
+                    <CountryList
+                        countries={countries}/>
                 </div>
 
-                {showButton && ( // conditioneel renderen
-                    <Button
-                        type={'button'}
-                        onClick={fetchCountryData}
-                        text={'Informatie ophalen'}/>
-                )}
-
-                <CountryList
-                    countries={countries}/>
             </main>
         </>
     )
