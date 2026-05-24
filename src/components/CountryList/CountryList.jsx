@@ -1,4 +1,4 @@
-import regionColor from "../../helpers/regionColor.jsx";
+import regionColor from "../../helpers/regionColor/regionColor.jsx";
 import "./CountryList.css";
 
 function CountryList({countries}) {

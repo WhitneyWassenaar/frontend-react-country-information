@@ -4,6 +4,8 @@ import Button from "./components/Button/Button.jsx";
 import {useState} from "react";
 import CountryList from "./components/CountryList/CountryList.jsx";
 import worldmap from "./assets/world_map.png";
+import roundingFunction from "./helpers/roundingFunction/roundingFunction.jsx";
+
 
 function App() {
     const [countries, setCountries] = useState([]);
@@ -62,9 +64,17 @@ function App() {
                 onClick={searchCountryInfo}
                 text={'Zoek land'}
                 />
-          <img src={netherlands?.flags?.png} alt={netherlands?.flags?.alt || "Flag"}/>
+                {netherlands?.flags?.png && (
+                    <img
+                        src={netherlands.flags.png}
+                        alt={netherlands.flags.alt || "Flag"}
+                    />
+                )}
                 {netherlands?.name?.common && (
-                    <p>{netherlands.name.common} is situated in {netherlands.subregion} and the capital is {netherlands.capital[0]}</p>
+                    <>
+                        <p>{netherlands.name.common} is situated in {netherlands.subregion} and the capital is {netherlands.capital[0]}. It has a population of {roundingFunction(netherlands.population)} million people and it borders with {netherlands?.borders?.length} neighboring countries.</p>
+                    </>
+
                 )}
 
 
