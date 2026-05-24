@@ -180,3 +180,17 @@ Bestaat `countries ` als een lege array, en dat is `[]` dus truthy en dus zal he
      </li>
      ```
      Dan wordt er gekeken naar `countries.length` en de lengte van een lege array is 0, dus dat is falsy, ` : "Hier moet de naam van het land komen"` wordt dan eerst getoond . Als je dan op de knop drukt, wordt de data opgehaald en wordt `countries[0].name.common` getoond.
+
+8. Zorg er voor dat ook de populatie wordt weergegeven.
+   - Voor deze opdracht dacht ik dat het handiger zou zijn om een aparte state te maken voor `amount`, maar dat hoeft niet want je hebt al een state met `countries`, die gebruik je al in je `<li>` element. Je hoeft dan alleen maar de key `population` aan te spreken en dan heb je al de populatie van het allereerste land.
+   
+   - Ook dacht ik dat als ik een state zou aanmaken voor `amount` dat de initiële waarde `{}` zou zijn, maar dat klopt niet omdat de value van `population` een getal is, zou het logischer zijn om de initiële waarde op 0 te zetten.
+
+   - Om nog specifieker te zijn, heb ik een expliciete check toegevoegd. 
+     ```javascript
+     <li>
+     {countries.length > 0
+     ? `${countries[0].name.common} has a population of ${countries[0].population}  people.`
+     : "Hier moet de naam van het land komen"}
+     </li>
+     ```
