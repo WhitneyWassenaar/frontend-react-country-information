@@ -11,8 +11,10 @@ function regionColor(regionName)
         return "asia";
     } else if (regionName === "Europe") {
         return "europe";
-    } else if (regionName === "Oceania"){
+    } else if (regionName === "Oceania") {
         return "oceania";
+    } else if (regionName ==="Antarctic") {
+        return "antarctic";
     } else {
         return ""
     }
