@@ -21,10 +21,17 @@
     ```javascript
    {netherlands?.name?.common && (
    <p>{netherlands.name.common} is situated in {netherlands.subregion} and the capital is {netherlands.capital[0]}</p>
-   )}
+   )}n
    ```
 8. Zorg ervoor dat er een afbeelding van een vlag naast de naam van het land komt te staan;
    - Probleem waar ik tegen aanliep was dat ik dacht dat ik gewoon de afbeelding als `<img/>` kon opschrijven alleen bij de eerste render bestaan de objecten `flags` en `alt` nog niet in het object `netherlands`. Dus toen crashte the app. Door optional chaining te gebruiken werkte het wel.
 
 9. Schrijf een helper-functie die getallen omzet en afrond naar miljoenen;
-    - 
+    - toFixed zet het getal om naar een string dus als je het als getal wilt laten staan zal je Number nog moeten gebruiken
+
+10. Maak nu een inputveld met zoek-knop op de pagina. In plaats van dat de data wordt opgehaald wanneer de pagina laadt, zorg je er nu voor dat de data over Nederland pas wordt opgehaald wanneer de gebruiker op ENTER of 'Zoek' drukt;
+    - Ik dacht dat het een goed idee was om `input` en `Button` in een div-wrapper te zetten 
+    - Later las ik dat wanneer je data verzend en er wat mee gedaan moet worden. In dit geval stuurt de gebruiker een zoekwoord, daarna wordt het zoekwoord gebruikt voor een GET of POST verzoek.
+    - Je wilt pas data verzenden als je op ENTER of op de knop drukt.
+    - De button hoort een `type={"submit}` te krijgen.
+    - Je maakt een useState aan voor error.
