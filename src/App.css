@@ -3,22 +3,28 @@
     padding: 0;
     box-sizing: border-box;
 }
-.container {
-    display: grid;
-    grid-template-columns: 800px 1fr;
-    align-items: start;
 
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    /*border: 1px solid red*/
 }
+
 .world-map {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-padding: 10px;
-    gap:20px;
+    padding: 10px;
+    gap: 20px;
 }
-.world-map img{
-    width: 100%;
+
+.world-map img {
+    width: 40%;
     border-radius: 50%;
 }
 
@@ -26,12 +32,39 @@ padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
     flex: 0 0 800px;
-
-    gap:100px;
+    gap: 100px;
 }
 
 .country-list-wrapper {
-    flex: 1;
+    width: 100%;
+    /*border: 1px solid green*/
+}
+
+.searchBar {
+    display: flex;
+
+}
+
+.searchBar input,
+.searchBar button {
+    height:30px;
+    border: none;
+}
+.searchBar input {
+    font-size: 20px;
+}
+.searchBar button {
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 0 10px 10px 0;
+
+    width: 100%;
+
+
+}
+.flag {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
 }
