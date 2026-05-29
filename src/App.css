@@ -11,7 +11,7 @@
     align-items: center;
     gap: 40px;
     width: 100%;
-    border: 1px solid red
+    /*border: 1px solid red*/
 }
 
 .world-map {
@@ -24,7 +24,7 @@
 }
 
 .world-map img {
-    width: 60%;
+    width: 40%;
     border-radius: 50%;
 }
 
@@ -38,7 +38,7 @@
 
 .country-list-wrapper {
     width: 100%;
-    border: 1px solid green
+    /*border: 1px solid green*/
 }
 
 .searchBar {
@@ -62,4 +62,9 @@
     width: 100%;
 
 
+}
+.flag {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
 }

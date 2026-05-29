@@ -35,3 +35,4 @@
     - Je wilt pas data verzenden als je op ENTER of op de knop drukt.
     - De button hoort een `type={"submit}` te krijgen.
     - Je maakt een useState aan voor error.
+    - Met de error useState zorg je er voor dat na juiste invoer de foutmelding verdwijnt.
